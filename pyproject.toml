@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyside6-windows-desktop-infra"
+version = "0.1.0"
+description = "Reliability-first infrastructure and delivery workflow for PySide6 Windows desktop tools"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["PySide6>=6.11.1,<6.12", "platformdirs>=4.3,<5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "pytest-qt>=4.5,<5", "ruff>=0.12,<1", "mypy>=1.17,<2"]
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["python"]
+addopts = "-ra --strict-config --strict-markers"
+qt_api = "pyside6"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["python/desktop_infra/generated"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = ["python"]
+exclude = ["(^|[\\\\/])generated[\\\\/]" ]
+
+[[tool.mypy.overrides]]
+module = "desktop_infra.generated.*"
+follow_imports = "skip"

@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/infra">
+    <file alias="app-mark.svg">../assets/app-mark.svg</file>
+    <file alias="base.qss">../assets/base.qss</file>
+  </qresource>
+</RCC>

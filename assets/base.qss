@@ -1,0 +1,38 @@
+QMainWindow {
+    background: #f4f7fb;
+}
+
+QLabel#titleLabel {
+    color: #172033;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+QLabel#subtitleLabel,
+QLabel#descriptionLabel,
+QLabel#stateCaptionLabel {
+    color: #61708a;
+}
+
+QFrame#stateFrame {
+    background: #ffffff;
+    border: 1px solid #d9e1ee;
+    border-radius: 8px;
+}
+
+QLabel#stateLabel {
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+QPushButton {
+    min-height: 34px;
+    padding: 0 18px;
+}
+
+QTabWidget::pane,
+QPlainTextEdit {
+    background: #ffffff;
+    border: 1px solid #d9e1ee;
+    border-radius: 8px;
+}

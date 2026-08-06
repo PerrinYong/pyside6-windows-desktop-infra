@@ -1,0 +1,2 @@
+* text=auto eol=lf
+python/desktop_infra/generated/*.py whitespace=-blank-at-eof
