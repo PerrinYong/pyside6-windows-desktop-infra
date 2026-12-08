@@ -17,12 +17,31 @@ if (-not $artifactPath.StartsWith($repositoryPrefix, [StringComparison]::Ordinal
 
 New-Item -ItemType Directory -Path $artifactPath -Force | Out-Null
 $entryPoint = Join-Path $repository "python\main.py"
+$specFile = Join-Path $repository "python\pysidedeploy.spec"
 $buildStartedAt = [DateTime]::UtcNow
 
 Push-Location $repository
 try {
     & (Join-Path $repository "scripts\generate-qt.ps1")
+    if (-not (Test-Path -LiteralPath $specFile)) {
+        pyside6-deploy $entryPoint --name PySide6WindowsDesktopInfra --init --force
+        if ($LASTEXITCODE -ne 0) {
+            throw "pyside6-deploy --init failed"
+        }
+    }
+    $specContent = [IO.File]::ReadAllText($specFile)
+    if ($specContent -notmatch '--assume-yes-for-downloads') {
+        $specContent = [regex]::Replace(
+            $specContent,
+            '(?m)^(extra_args\s*=\s*[^\r\n]*)',
+            '$1 --assume-yes-for-downloads'
+        )
+        [IO.File]::WriteAllText($specFile, $specContent, [Text.UTF8Encoding]::new($false))
+    }
     pyside6-deploy $entryPoint --name PySide6WindowsDesktopInfra --force
+    if ($LASTEXITCODE -ne 0) {
+        throw "pyside6-deploy failed"
+    }
 
     $executable = Get-ChildItem -Path $repository -Filter "PySide6WindowsDesktopInfra.exe" -Recurse |
         Where-Object { -not $_.FullName.StartsWith($artifactPath, [StringComparison]::OrdinalIgnoreCase) } |

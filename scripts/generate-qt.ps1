@@ -27,7 +27,7 @@ foreach ($form in $forms) {
     }
 }
 
-& $rcc.Source (Join-Path $repository "resources\app.qrc") `
+& $rcc.Source --format-version 1 (Join-Path $repository "resources\app.qrc") `
     -o (Join-Path $generatedDirectory "resources_rc.py")
 if ($LASTEXITCODE -ne 0) {
     throw "pyside6-rcc failed"
